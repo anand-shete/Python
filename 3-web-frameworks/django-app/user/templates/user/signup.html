@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account — DjangoForge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FAF9F6;
+            --ink: #18181B;
+            --muted: #71717A;
+            --border: #E4E4E7;
+            --hover: #F4F4F5;
+
+            --font-sans: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(880px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        /* Header */
+
+        .site-header {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+        }
+
+        .header-link {
+            color: var(--muted);
+            font-size: 12px;
+            transition: color 180ms ease;
+        }
+
+        .header-link:hover {
+            color: var(--ink);
+        }
+
+        /* Main */
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 5vh 24px;
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .eyebrow {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 38px;
+            font-weight: 500;
+            letter-spacing: -0.06em;
+        }
+
+        .subtitle {
+            margin: 12px 0 36px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Form */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        input {
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            border-radius: 0;
+            outline: none;
+            background: transparent;
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            transition: border-color 180ms ease;
+        }
+
+        input::placeholder {
+            color: #A1A1AA;
+        }
+
+        input:focus {
+            border-color: var(--ink);
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* Button */
+
+        .submit-btn {
+            width: 100%;
+            height: 46px;
+            margin-top: 8px;
+            border: 1px solid var(--ink);
+            border-radius: 0;
+            background: var(--ink);
+            color: var(--bg);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 180ms ease, color 180ms ease;
+        }
+
+        .submit-btn:hover {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        /* Errors */
+
+        .error-message {
+            margin-bottom: 20px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            color: var(--ink);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .errorlist {
+            margin: 8px 0 0;
+            padding-left: 16px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Bottom link */
+
+        .auth-switch {
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .auth-switch a {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* Footer */
+
+        .site-footer {
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            min-height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .copyright,
+        .edition {
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: calc(100% - 32px);
+            }
+
+            main {
+                padding: 64px 16px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .copyright,
+            .edition {
+                font-size: 9px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="/" class="brand">
+                DjangoForge
+            </a>
+
+            <a href="{% url 'user-login' %}" class="header-link">
+                Sign in →
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- Signup -->
+    <main>
+
+        <section class="auth-wrapper">
+
+            <p class="eyebrow">
+                ACCOUNT / REGISTRATION
+            </p>
+
+            <h1>Create account</h1>
+
+            <p class="subtitle">
+                Start learning. Create your account to access
+                tutorials and manage your learning journey.
+            </p>
+
+            <form method="POST" action="{% url 'user-create' %}">
+
+                {% csrf_token %}
+
+                {% if messages %}
+                {% for message in messages %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                {% if form.non_field_errors %}
+                <div class="error-message">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input type="text" id="username" name="username" placeholder="Choose a username"
+                        autocomplete="username" value="{{ form.username.value|default:'' }}" required>
+
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+                        value="{{ form.email.value|default:'' }}" required>
+
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="password1">Password</label>
+
+                    <input type="password" id="password1" name="password1" placeholder="Create a password"
+                        autocomplete="new-password" required>
+
+                    {{ form.password1.errors }}
+
+                    <span class="help-text">
+                        Use a strong password to protect your account.
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password2">Confirm password</label>
+
+                    <input type="password" id="password2" name="password2" placeholder="Repeat your password"
+                        autocomplete="new-password" required>
+
+                    {{ form.password2.errors }}
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create account →
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="{% url 'user-login' %}">Sign in</a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <span class="copyright">
+                © {% now "Y" %} DjangoForge
+            </span>
+
+            <span class="edition">
+                ACCOUNT SYSTEM / 001
+            </span>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
