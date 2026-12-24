@@ -76,6 +76,3 @@ You override these built-in methods when you need to dynamically inject custom l
 ### Django Rest Framework
 
 1. `Response`: If you visit a DRF URL using an API client (like Postman or a React app), it returns clean JSON data. If you visit that same URL using a web browser, it automatically turns into that beautiful, interactive, clickable HTML dashboard dashboard.
-
-
-## Setup Template

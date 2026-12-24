@@ -1,23 +1,77 @@
-import json
+from django.contrib import messages
+from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.shortcuts import redirect, render
 
-from .serializers import QuestionSerializer
-from rest_framework import viewsets, mixins, generics
-from rest_framework.response import Response
-from rest_framework.decorators import api_view
-from rest_framework.views import APIView
-from django.shortcuts import render
-from django.views import View, generic
-from django.views.decorators.csrf import csrf_exempt
-from django.http import JsonResponse, HttpResponse
 
+User = get_user_model()
 
 # 1. Django Function Based Views
-@csrf_exempt
-def user_manage(request):
-    """
-    `@csrf_exempt` is used to bypass session-based CSRF checks on this view
-    """
 
+
+def user_manage(request):
+    print(f"request body", request)
+
+    if request.method != "POST":
+        return render(request, "user/signup.html")
+
+    username = request.POST.get("username", "").strip()
+    email = request.POST.get("email", "").strip().lower()
+    password1 = request.POST.get("password1", "")
+    password2 = request.POST.get("password2", "")
+    age_raw = request.POST.get("age", "").strip()
+
+    errors = []
+
+    if not username:
+        errors.append("Username is required.")
+    elif User.objects.filter(username=username).exists():
+        errors.append("This username is already taken.")
+
+    if not email:
+        errors.append("Email is required.")
+    else:
+        try:
+            validate_email(email)
+        except ValidationError:
+            errors.append("Enter a valid email address.")
+        else:
+            if User.objects.filter(email=email).exists():
+                errors.append("An account with this email already exists.")
+
+    if password1 != password2:
+        errors.append("Passwords do not match.")
+    else:
+        try:
+            validate_password(password1, user=User(username=username, email=email))
+        except ValidationError as e:
+            errors.extend(e.messages)
+
+    age = None
+    if age_raw not in (None, ""):
+        try:
+            age = int(age_raw)
+            if age < 1:
+                raise ValueError
+        except (ValueError, TypeError):
+            errors.append("Age must be a positive whole number.")
+            age = None
+
+    if errors:
+        for error in errors:
+            messages.error(request, error)
+        return render(request, "user/signup.html", status=400)
+
+    User.objects.create_user(
+        username=username, email=email, password=password1, age=age
+    )
+    messages.success(request, "Account created. Please sign in.")
+    return redirect("user-login")
+
+
+def user_login(request):
     if request.method == "GET":
         print("query param:", list(request.GET))
         pass
@@ -25,15 +79,6 @@ def user_manage(request):
     if request.method == "POST":
         pass
 
-    return render(request, "user/signup.html", {"name": "Anand"})
-
-    # return JsonResponse({"questions": list(question.values())}, status=200)
-
-    # json_string = json.dumps({"questions": list(question.values())})
-    # return HttpResponse(json_string, content_type="application/json", status=200)
-
-
-def user_login(request):
     return render(request, "user/login.html")
 
 

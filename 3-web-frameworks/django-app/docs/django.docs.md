@@ -12,7 +12,7 @@ Django is a free, open-source, high-level **batteries-included** Python web fram
 
 ## Django Rest Framework (DRF)
 
-Django has no built in Serialization, Validation, etc. hence we need to use **Django REST framework** (DRF) or lightweight alternative like **Django-Ninja** or **Graphene-Django**. Django REST Framework (DRF) is a powerful and flexible toolkit built on top of the Django web framework to quickly build web-browsable RESTful Web APIs.
+Django has no built in Serialization, Validation, etc. hence we need to use **Django REST framework** (DRF) or lightweight alternative like **Django-Ninja** or **Graphene-Django**.
 
 > Django handles the web page, database, and HTML architecture. DRF is an add-on layer that strictly handles turning that database data into JSON for APIs.
 
@@ -51,17 +51,17 @@ Core Django was invented before modern JSON APIs/SPAs took over, so its built-in
 | `rest_framework.pagination`            | Pagination. Built-in `PageNumber`, `LimitOffset`, and `Cursor` pagination wrappers.                                                             | Custom pagination middleware          |
 | `rest_framework.parsers` & `renderers` | Content Negotiation. Parses JSON, FormData, and file uploads; renders JSON and the Browsable API (an interactive web UI for testing endpoints). | body-parser + multer + Swagger UI     |
 
-## Modern Django
+## When to use which
 
 Modern Django ecosystem splits into two main camps depending on how the frontend is built:
 
-1. **API Backend for React / Vue / Next.js / Mobile Apps (~80–85% of modern builds)**
-   - DRF is still the king, especially in enterprise and existing codebases.
-   - Django Ninja is the fast-growing modern rival. Inspired by FastAPI, it uses Python type hints and Pydantic for validation instead of DRF's class-based Serializers, and auto-generates OpenAPI/Swagger docs natively.
-2. **Full-Stack Server-Rendered Apps (~15–20% of builds)**
-   - Developers skip DRF completely and use pure Django + HTMX + Alpine.js (sending HTML fragments over the wire instead of JSON).
+1. **API Backend for React / Vue / Next.js / Mobile Apps (~80% of modern applications)**
+   - Danjo Rest Framework is used especially in enterprise and existing codebases.
+   - Django Ninja (similar to FastAPI) uses Python type hints, Pydantic for validation and auto-generates OpenAPI/Swagger docs natively.
+2. **Full-Stack Server-Rendered Apps (~20%)**
+   - Developers skip DRF and use Django + HTMX + Alpine.js (sending HTML fragments over the wire instead of JSON).
 
-> Even when people use DRF or Django Ninja, 100% of them still use the built-in Django ORM, Django Migrations, and Django Admin under the hood.
+> Even when people use DRF or Django Ninja all of them use the built-in Django ORM, Django Migrations, and Django Admin.
 
 ## Django and DRF Ecosystem Packages
 
@@ -78,7 +78,11 @@ Modern Django ecosystem splits into two main camps depending on how the frontend
 | Static Files       | `whitenoise`                             | `express.static`                       | Lets Django serve its own CSS/JS (especially for the Django Admin panel and Swagger UI) efficiently in production without needing Nginx or S3 just for static assets.    |
 | Query Debugging    | `django-debug-toolbar`                   | Custom Morgan/Prisma query loggers     | Adds a slide-out panel in your browser showing every single SQL query executed per request, catching N+1 query problems immediately.                                     |
 
-## Honorable Mentions
+### Honorable Mentions
 
 - **`django-allauth` (Social Auth):** Equivalent to `passport-google-oauth20` / Auth.js. Handles Google, GitHub, and Apple OAuth logins, email verification, and account linking.
 - **`pillow` (Image Processing):** Equivalent to `sharp`. Required by Django if you ever use `models.ImageField()` in your database models.
+
+## Reverse URL Matching
+
+Reverse URL matching in Django is the process of dynamically generating a URL path from the name of a URL pattern (or a view name) rather than hardcoding the URL string directly into your templates or Python code.

@@ -1,10 +1,10 @@
 ## Setup
 
-| Command                                  | Description                            |
-| ---------------------------------------- | -------------------------------------- |
-| `python manage.py`                       | List all CLI commands                  |
-| `django-admin startproject config <dir>` | Create a new django project at `<dir>` |
-| `python manage.py startapp <pkg>`        | Create a new app inside project        |
+| Command                                  | Description                                       |
+| ---------------------------------------- | ------------------------------------------------- |
+| `python manage.py`                       | List all CLI commands                             |
+| `django-admin startproject config <dir>` | Create a new django project (`config`) at `<dir>` |
+| `python manage.py startapp <pkg>`        | Create a new app inside project                   |
 
 ## Server
 
