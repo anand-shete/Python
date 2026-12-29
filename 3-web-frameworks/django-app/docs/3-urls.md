@@ -16,8 +16,7 @@ Manual routing maps **single URL pattern to a single view** function or class us
 path(route, view, name=None, kwargs=None)
 ```
 
-1. **route**: A plain string matching the URL path. To capture data from the URL, use `<type:variable_name>`
-   Eg. `user/<int:pk>` matches `user/123` where
+1. **route**: A plain string matching the URL path.
 2. **view**: Target function or class handling the request
 3. `name`: A unique identifier for the route for **reverse URL matching** (dynamic URLs in templates and views)
 4. `kwargs`: Dictionary of data to pass to the view function
@@ -110,9 +109,7 @@ When user vists `http://django.com/user/123`
 
 ## `APPEND_SLASH = True` (Default) & The `POST` Data Trap
 
-By default, if a URL doesn't match and lacks a trailing `/`, Django adds `/` and sends an HTTP redirect (`301`) to the new URL (`/user` → `/user/`). and drops the POST payload.
-
-When an HTTP client follows a redirect, it **drops the `POST` request body (your data)** and turns it into a `GET` request.
+By default, if a URL doesn't match and lacks a trailing `/`, Django adds `/` and sends an HTTP redirect (`301`) to the new URL (`/user` → `/user/`) and **drops the `POST` payload and turns it into a `GET` request**.
 
 There are two fixes available:
 

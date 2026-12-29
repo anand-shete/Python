@@ -86,3 +86,37 @@ Modern Django ecosystem splits into two main camps depending on how the frontend
 ## Reverse URL Matching
 
 Reverse URL matching in Django is the process of dynamically generating a URL path from the name of a URL pattern (or a view name) rather than hardcoding the URL string directly into your templates or Python code.
+
+## Tables
+
+Django looks `INSTALLED_APPS` list setting to set up all tables in database
+
+### Authentication System tables start with `auth_`
+
+1. `auth_user`: The default base table where Django stores user accounts (usernames, hashed passwords, emails, staff status)
+
+   > If you built a custom User model, this default table will sit empty if you configure Django to point to your custom user table.
+
+2. `auth_group`: Stores user categorization units (e.g., "Admins", "Editors", "Customers")
+
+3. `auth_permission`: Stores discrete action strings tied to database tables (e.g., `can_add_user`, `can_delete_product`).
+
+4. `auth_user_groups`, `auth_user_user_permissions` and `auth_group_permissions`: Pivot/through tables generated automatically to handle many-to-many database relationships. They track which permissions belong to which groups, and which groups/individual permissions belong to which users.
+
+### Core engine Django tables start with `django_`
+
+1. `django_migrations`: Critical. This table acts as a ledger recording every migration file that has successfully executed on your database. If you delete or break this data, Django loses track of your schema state and will crash the next time you try to modify fields.
+
+2. `django_admin_log`: Keeps an audit log tracking actions taken inside the automated Django Admin portal dashboard (e.g., "User X updated Product Y at 12:00 PM").
+
+3. `django_content_type`: An internal mapping layout that allows models to dynamically link directly to other tables outside of standard foreign keys (used extensively under the hood by the permissions engine).
+
+4. `django_session`: Stores temporary server-side string keys tracking logged-in states or active shopping carts for web application clients.
+
+### Database specific tables start with `sqlite_`
+
+1. `sqlite_sequence`: An internal SQLite engine table. It keeps track of the highest auto-incrementing integer IDs assigned to your tables to ensure new primary keys are sequentially unique.
+
+### Custom application tables have format `<app_name>_<model_name>`
+
+1. E.g. `user_user`: This is your table. Django names database tables using an `<app_name>_<model_name>` standard syntax. Because your app name is user and your model class name is User, it mapped directly to user_user.

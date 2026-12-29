@@ -73,10 +73,18 @@ def user_manage(request):
 
 def user_login(request):
     if request.method == "GET":
-        print("query param:", list(request.GET))
+
         pass
 
     if request.method == "POST":
+        print("Method:", request.method)
+        print("Path:", request.path)
+        print("Query params:", dict(request.GET))
+        print("Form data:", dict(request.POST))
+        print("Raw body:", request.body.decode("utf-8", errors="replace"))
+        print("Headers:", dict(request.headers))
+        print("Cookies:", request.COOKIES)
+        print("User:", request.user)
         pass
 
     return render(request, "user/login.html")
